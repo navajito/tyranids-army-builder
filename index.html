@@ -10,37 +10,59 @@
 <title>Tiránidos · Army Builder</title>
 <style>
 :root{color-scheme:dark;--bg:#101a20;--panel:#1a292f;--line:#31434a;--muted:#a9b8bc;--accent:#b6dc55;--danger:#e58c82}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f6f3;font:16px system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:22px 18px 14px;position:sticky;top:0;background:rgba(16,26,32,.96);backdrop-filter:blur(12px);z-index:2;border-bottom:1px solid var(--line)}
-h1{font-size:19px;margin:0 0 15px;letter-spacing:.04em} .top{display:flex;align-items:end;justify-content:space-between;gap:12px}
-.total{font-size:32px;font-weight:800;letter-spacing:-1px}.goal{color:var(--muted);font-size:13px}
-.track{height:7px;background:#34434a;border-radius:9px;overflow:hidden;margin-top:10px}.fill{height:100%;width:0;background:var(--accent);transition:width .2s}
-main{max-width:760px;margin:auto;padding:16px 14px 90px}.section{font-size:12px;color:var(--muted);letter-spacing:.12em;font-weight:700;margin:22px 2px 9px}
-.search{width:100%;border:1px solid var(--line);background:var(--panel);color:white;border-radius:12px;padding:13px 14px;font:inherit;outline:none}
-.item,.armyrow{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin:7px 0}
-.name{flex:1;min-width:0;font-weight:600}.pts{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:700;white-space:nowrap}
-.add,.qty button,.plain{border:1px solid var(--line);background:#263940;color:#fff;border-radius:9px;min-width:38px;height:38px;font-size:20px;cursor:pointer}
-.add{color:var(--accent);font-weight:700}.qty{display:flex;align-items:center;gap:8px}.qty button{min-width:32px;height:32px;font-size:17px}.qty span{min-width:18px;text-align:center;font-weight:700}
-.empty{color:var(--muted);text-align:center;padding:22px;background:var(--panel);border-radius:12px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.plain{font-size:13px;padding:0 12px;height:36px}
-.note{font-size:11px;color:var(--muted);line-height:1.45;margin:20px 2px}
-.toast{color:var(--danger);font-size:13px;min-height:20px}
-@media(min-width:620px){.item{padding:13px 15px}}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:var(--bg);color:#f3f6f3;font:14px system-ui,-apple-system,Segoe UI,sans-serif;display:flex;flex-direction:column}
+header{flex:0 0 auto;padding:7px 12px 8px;background:#101a20;border-bottom:1px solid var(--line)}
+h1{font-size:14px;margin:0 0 5px;letter-spacing:.06em}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.total{font-size:23px;font-weight:800;line-height:1.05;letter-spacing:-.5px}
+.goal{color:var(--muted);font-size:10px}
+.track{height:4px;background:#34434a;border-radius:9px;overflow:hidden;margin-top:6px}
+.fill{height:100%;width:0;background:var(--accent)}
+main{flex:1;min-height:0;display:grid;grid-template-rows:1fr 1fr;max-width:900px;width:100%;margin:0 auto}
+.pane{min-height:0;display:flex;flex-direction:column;padding:7px 9px 6px;overflow:hidden}
+.pane+ .pane{border-top:2px solid #40545b}
+.section{flex:0 0 auto;font-size:10px;color:var(--muted);letter-spacing:.12em;font-weight:800;margin:0 0 5px}
+#army,#catalog{min-height:0;flex:1;overflow:hidden}
+#army{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:3px;align-content:stretch}
+.armyrow{min-width:0;display:flex;align-items:center;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:3px 5px;margin:0}
+.name{flex:1;min-width:0;font-weight:600;font-size:10px;line-height:1.05;overflow-wrap:anywhere}
+.pts{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:700;font-size:9px;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:2px;flex:0 0 auto}
+.qty button,.add{border:1px solid var(--line);background:#263940;color:#fff;border-radius:5px;min-width:21px;height:22px;font-size:14px;line-height:1;cursor:pointer;padding:0}
+.qty span{min-width:12px;text-align:center;font-size:10px;font-weight:700}
+.actions{flex:0 0 auto;display:flex;gap:5px;margin-top:5px}
+.plain{border:1px solid var(--line);background:#263940;color:#fff;border-radius:6px;font-size:10px;padding:3px 8px;height:24px}
+.search{flex:0 0 auto;width:100%;border:1px solid var(--line);background:var(--panel);color:white;border-radius:7px;padding:6px 9px;font:12px system-ui;margin-bottom:5px;outline:none}
+#catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:3px}
+.item{min-width:0;display:flex;align-items:center;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:3px 4px;margin:0}
+.item .name{font-size:9px;line-height:1.02}
+.item .pts{font-size:8px}
+.add{color:var(--accent);font-weight:800;flex:0 0 21px}
+.empty{color:var(--muted);text-align:center;padding:8px;background:var(--panel);border-radius:7px;font-size:11px;grid-column:1/-1}
+.toast{font-size:9px;color:var(--danger);min-height:0}
+@media(min-width:600px){#catalog{grid-template-columns:repeat(4,minmax(0,1fr))}#army{grid-template-columns:repeat(3,minmax(0,1fr))}.name{font-size:11px}.item .name{font-size:10px}}
+@media(max-height:620px){header{padding:4px 9px}h1{font-size:12px;margin-bottom:2px}.total{font-size:19px}.pane{padding:4px 6px}.section{margin-bottom:3px}.search{padding:4px 7px;margin-bottom:3px}.actions{margin-top:3px}.plain{height:20px}}
 </style>
 </head>
 <body>
-<header><h1>TYRANIDS · ARMY BUILDER</h1>
-<div class="top"><div><div class="goal">PUNTOS DEL EJÉRCITO</div><div class="total"><span id="total">0</span><span style="font-size:17px;color:var(--muted)"> / 2.000</span></div></div><div class="goal" id="remaining">2.000 puntos disponibles</div></div>
-<div class="track"><div class="fill" id="fill"></div></div></header>
+<header>
+<h1>TYRANIDS · ARMY BUILDER</h1>
+<div class="top"><div><div class="goal">PUNTOS DEL EJÉRCITO</div><div class="total"><span id="total">0</span><span style="font-size:12px;color:var(--muted)"> / 2.000</span></div></div><div class="goal" id="remaining">2.000 puntos disponibles</div></div>
+<div class="track"><div class="fill" id="fill"></div></div>
+</header>
 <main>
-<div class="section">MI EJÉRCITO</div>
-<div id="army"><div class="empty">Todavía no has añadido unidades.</div></div>
-<div class="actions"><button class="plain" id="copy">Copiar lista</button><button class="plain" id="clear">Vaciar lista</button></div>
-<div class="toast" id="message" aria-live="polite"></div>
-<div class="section">AÑADIR UNIDADES</div>
-<input class="search" id="search" placeholder="Buscar unidad…" autocomplete="off">
-<div id="catalog"></div>
-<p class="note">Los datos iniciales son una transcripción de los valores visibles en el constructor de listas de 11.ª edición enlazado y resultados públicos de contraste. Comprueba los puntos en la fuente antes de jugar: pueden cambiar con nuevas actualizaciones. Esta herramienta es independiente y no está afiliada a Games Workshop.</p>
+<section class="pane">
+  <div class="section">MI EJÉRCITO</div>
+  <div id="army"><div class="empty">Todavía no has añadido unidades.</div></div>
+  <div class="actions"><button class="plain" id="copy">Copiar lista</button><button class="plain" id="clear">Vaciar lista</button><span class="toast" id="message" aria-live="polite"></span></div>
+</section>
+<section class="pane">
+  <div class="section">AÑADIR UNIDADES</div>
+  <input class="search" id="search" placeholder="Buscar unidad…" autocomplete="off">
+  <div id="catalog"></div>
+</section>
 </main>
 <script>
 const catalog = [
@@ -49,8 +71,20 @@ const catalog = [
     "points": 80
   },
   {
+    "name": "Carnifexes",
+    "points": 90
+  },
+  {
     "name": "Deathleaper",
     "points": 80
+  },
+  {
+    "name": "Exocrine",
+    "points": 135
+  },
+  {
+    "name": "Haruspex",
+    "points": 125
   },
   {
     "name": "Hive Tyrant",
@@ -61,8 +95,24 @@ const catalog = [
     "points": 165
   },
   {
+    "name": "Maleceptor",
+    "points": 180
+  },
+  {
+    "name": "Mawloc",
+    "points": 130
+  },
+  {
     "name": "Neurotyrant",
     "points": 120
+  },
+  {
+    "name": "Norn Assimilator",
+    "points": 250
+  },
+  {
+    "name": "Norn Emissary",
+    "points": 250
   },
   {
     "name": "Old One Eye",
@@ -71,6 +121,22 @@ const catalog = [
   {
     "name": "Parasite of Mortrex",
     "points": 65
+  },
+  {
+    "name": "Psychophage",
+    "points": 110
+  },
+  {
+    "name": "Ripper Swarms",
+    "points": 30
+  },
+  {
+    "name": "Screamer-killer",
+    "points": 125
+  },
+  {
+    "name": "Sporocyst",
+    "points": 145
   },
   {
     "name": "Tervigon",
@@ -85,20 +151,24 @@ const catalog = [
     "points": 210
   },
   {
-    "name": "Winged Hive Tyrant",
-    "points": 185
+    "name": "Toxicrene",
+    "points": 120
+  },
+  {
+    "name": "Trygon",
+    "points": 135
   },
   {
     "name": "Tyranid Prime with Lash Whip",
     "points": 75
   },
   {
-    "name": "Winged Tyranid Prime",
-    "points": 65
-  },
-  {
     "name": "Tyranid Warriors with Ranged Bio-Weapons (3)",
     "points": 60
+  },
+  {
+    "name": "Tyrannofex",
+    "points": 170
   },
   {
     "name": "Tyrant Guard (3)",
@@ -113,88 +183,16 @@ const catalog = [
     "points": 55
   },
   {
-    "name": "Zoanthropes (3)",
-    "points": 90
-  },
-  {
-    "name": "Mucolid Spores",
-    "points": 30
-  },
-  {
-    "name": "Spore Mines (3)",
-    "points": 55
-  },
-  {
-    "name": "Ripper Swarms",
-    "points": 30
-  },
-  {
-    "name": "Carnifexes",
-    "points": 90
-  },
-  {
-    "name": "Exocrine",
-    "points": 135
-  },
-  {
-    "name": "Harpy",
+    "name": "Winged Hive Tyrant",
     "points": 185
   },
   {
-    "name": "Harridan",
-    "points": 610
+    "name": "Winged Tyranid Prime",
+    "points": 65
   },
   {
-    "name": "Haruspex",
-    "points": 125
-  },
-  {
-    "name": "Hierophant",
-    "points": 810
-  },
-  {
-    "name": "Hive Crone",
-    "points": 170
-  },
-  {
-    "name": "Maleceptor",
-    "points": 180
-  },
-  {
-    "name": "Mawloc",
-    "points": 130
-  },
-  {
-    "name": "Norn Assimilator",
-    "points": 250
-  },
-  {
-    "name": "Norn Emissary",
-    "points": 250
-  },
-  {
-    "name": "Psychophage",
-    "points": 110
-  },
-  {
-    "name": "Screamer-killer",
-    "points": 125
-  },
-  {
-    "name": "Sporocyst",
-    "points": 145
-  },
-  {
-    "name": "Toxicrene",
-    "points": 120
-  },
-  {
-    "name": "Trygon",
-    "points": 135
-  },
-  {
-    "name": "Tyrannofex",
-    "points": 170
+    "name": "Zoanthropes (3)",
+    "points": 90
   }
 ];
 const STORAGE='tyranids-army-builder-v1';
