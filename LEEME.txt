@@ -1,0 +1,11 @@
+# Tiránidos Army Builder (PWA)
+
+App web instalable para Android. Solo unidades, puntos, contador a 2.000, búsqueda, guardado local y copia de lista.
+
+## Cómo instalar
+1. Publica el contenido de esta carpeta en un hosting HTTPS (por ejemplo, GitHub Pages).
+2. Abre la URL en Chrome para Android.
+3. Menú ⋮ → **Instalar aplicación** o **Añadir a pantalla de inicio**.
+
+## Importante sobre los puntos
+El constructor indicado por el usuario no expone su catálogo en una vista de texto accesible desde esta sesión. La lista inicial se ha precargado con valores visibles en resultados públicos de un constructor de 11.ª edición. Contrasta los valores con el constructor oficial enlazado antes de usar la lista en una partida.

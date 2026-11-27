@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a20">
+<meta name="description" content="Creador sencillo de listas Tiránidas de Warhammer 40.000 a 2.000 puntos.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Tiránidos · Army Builder</title>
+<style>
+:root{color-scheme:dark;--bg:#101a20;--panel:#1a292f;--line:#31434a;--muted:#a9b8bc;--accent:#b6dc55;--danger:#e58c82}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f6f3;font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 18px 14px;position:sticky;top:0;background:rgba(16,26,32,.96);backdrop-filter:blur(12px);z-index:2;border-bottom:1px solid var(--line)}
+h1{font-size:19px;margin:0 0 15px;letter-spacing:.04em} .top{display:flex;align-items:end;justify-content:space-between;gap:12px}
+.total{font-size:32px;font-weight:800;letter-spacing:-1px}.goal{color:var(--muted);font-size:13px}
+.track{height:7px;background:#34434a;border-radius:9px;overflow:hidden;margin-top:10px}.fill{height:100%;width:0;background:var(--accent);transition:width .2s}
+main{max-width:760px;margin:auto;padding:16px 14px 90px}.section{font-size:12px;color:var(--muted);letter-spacing:.12em;font-weight:700;margin:22px 2px 9px}
+.search{width:100%;border:1px solid var(--line);background:var(--panel);color:white;border-radius:12px;padding:13px 14px;font:inherit;outline:none}
+.item,.armyrow{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin:7px 0}
+.name{flex:1;min-width:0;font-weight:600}.pts{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:700;white-space:nowrap}
+.add,.qty button,.plain{border:1px solid var(--line);background:#263940;color:#fff;border-radius:9px;min-width:38px;height:38px;font-size:20px;cursor:pointer}
+.add{color:var(--accent);font-weight:700}.qty{display:flex;align-items:center;gap:8px}.qty button{min-width:32px;height:32px;font-size:17px}.qty span{min-width:18px;text-align:center;font-weight:700}
+.empty{color:var(--muted);text-align:center;padding:22px;background:var(--panel);border-radius:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.plain{font-size:13px;padding:0 12px;height:36px}
+.note{font-size:11px;color:var(--muted);line-height:1.45;margin:20px 2px}
+.toast{color:var(--danger);font-size:13px;min-height:20px}
+@media(min-width:620px){.item{padding:13px 15px}}
+</style>
+</head>
+<body>
+<header><h1>TYRANIDS · ARMY BUILDER</h1>
+<div class="top"><div><div class="goal">PUNTOS DEL EJÉRCITO</div><div class="total"><span id="total">0</span><span style="font-size:17px;color:var(--muted)"> / 2.000</span></div></div><div class="goal" id="remaining">2.000 puntos disponibles</div></div>
+<div class="track"><div class="fill" id="fill"></div></div></header>
+<main>
+<div class="section">MI EJÉRCITO</div>
+<div id="army"><div class="empty">Todavía no has añadido unidades.</div></div>
+<div class="actions"><button class="plain" id="copy">Copiar lista</button><button class="plain" id="clear">Vaciar lista</button></div>
+<div class="toast" id="message" aria-live="polite"></div>
+<div class="section">AÑADIR UNIDADES</div>
+<input class="search" id="search" placeholder="Buscar unidad…" autocomplete="off">
+<div id="catalog"></div>
+<p class="note">Los datos iniciales son una transcripción de los valores visibles en el constructor de listas de 11.ª edición enlazado y resultados públicos de contraste. Comprueba los puntos en la fuente antes de jugar: pueden cambiar con nuevas actualizaciones. Esta herramienta es independiente y no está afiliada a Games Workshop.</p>
+</main>
+<script>
+const catalog = [
+  {
+    "name": "Broodlord",
+    "points": 80
+  },
+  {
+    "name": "Deathleaper",
+    "points": 80
+  },
+  {
+    "name": "Hive Tyrant",
+    "points": 195
+  },
+  {
+    "name": "Hyperadapted Raveners",
+    "points": 165
+  },
+  {
+    "name": "Neurotyrant",
+    "points": 120
+  },
+  {
+    "name": "Old One Eye",
+    "points": 130
+  },
+  {
+    "name": "Parasite of Mortrex",
+    "points": 65
+  },
+  {
+    "name": "Tervigon",
+    "points": 150
+  },
+  {
+    "name": "The Red Terror",
+    "points": 120
+  },
+  {
+    "name": "The Swarmlord",
+    "points": 210
+  },
+  {
+    "name": "Winged Hive Tyrant",
+    "points": 185
+  },
+  {
+    "name": "Tyranid Prime with Lash Whip",
+    "points": 75
+  },
+  {
+    "name": "Winged Tyranid Prime",
+    "points": 65
+  },
+  {
+    "name": "Tyranid Warriors with Ranged Bio-Weapons (3)",
+    "points": 60
+  },
+  {
+    "name": "Tyrant Guard (3)",
+    "points": 80
+  },
+  {
+    "name": "Venomthropes (3)",
+    "points": 55
+  },
+  {
+    "name": "Von Ryan's Leapers (3)",
+    "points": 55
+  },
+  {
+    "name": "Zoanthropes (3)",
+    "points": 90
+  },
+  {
+    "name": "Mucolid Spores",
+    "points": 30
+  },
+  {
+    "name": "Spore Mines (3)",
+    "points": 55
+  },
+  {
+    "name": "Ripper Swarms",
+    "points": 30
+  },
+  {
+    "name": "Carnifexes",
+    "points": 90
+  },
+  {
+    "name": "Exocrine",
+    "points": 135
+  },
+  {
+    "name": "Harpy",
+    "points": 185
+  },
+  {
+    "name": "Harridan",
+    "points": 610
+  },
+  {
+    "name": "Haruspex",
+    "points": 125
+  },
+  {
+    "name": "Hierophant",
+    "points": 810
+  },
+  {
+    "name": "Hive Crone",
+    "points": 170
+  },
+  {
+    "name": "Maleceptor",
+    "points": 180
+  },
+  {
+    "name": "Mawloc",
+    "points": 130
+  },
+  {
+    "name": "Norn Assimilator",
+    "points": 250
+  },
+  {
+    "name": "Norn Emissary",
+    "points": 250
+  },
+  {
+    "name": "Psychophage",
+    "points": 110
+  },
+  {
+    "name": "Screamer-killer",
+    "points": 125
+  },
+  {
+    "name": "Sporocyst",
+    "points": 145
+  },
+  {
+    "name": "Toxicrene",
+    "points": 120
+  },
+  {
+    "name": "Trygon",
+    "points": 135
+  },
+  {
+    "name": "Tyrannofex",
+    "points": 170
+  }
+];
+const STORAGE='tyranids-army-builder-v1';
+let army=JSON.parse(localStorage.getItem(STORAGE)||'{}');
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(STORAGE,JSON.stringify(army));render();}
+function total(){return Object.entries(army).reduce((s,[i,q])=>s+catalog[+i].points*q,0)}
+function render(){
+ const sum=total(),left=2000-sum;
+ $('total').textContent=sum.toLocaleString('es-ES');
+ $('remaining').textContent=left>=0?`${left.toLocaleString('es-ES')} puntos disponibles`:`${Math.abs(left).toLocaleString('es-ES')} puntos por encima`;
+ $('fill').style.width=Math.min(100,sum/2000*100)+'%';
+ const entries=Object.entries(army).filter(([i,q])=>q>0);
+ $('army').innerHTML=entries.length?entries.map(([i,q])=>`<div class="armyrow"><div class="name">${catalog[+i].name}</div><div class="qty"><button data-dec="${i}" aria-label="Quitar una">−</button><span>${q}</span><button data-inc="${i}" aria-label="Añadir una">+</button></div><div class="pts">${(catalog[+i].points*q).toLocaleString('es-ES')} pts</div></div>`).join(''):'<div class="empty">Todavía no has añadido unidades.</div>';
+ renderCatalog();
+}
+function renderCatalog(){
+ const term=$('search').value.trim().toLocaleLowerCase('es');
+ const found=catalog.map((u,i)=>({...u,i})).filter(u=>u.name.toLocaleLowerCase('es').includes(term));
+ $('catalog').innerHTML=found.map(u=>`<div class="item"><div class="name">${u.name}</div><div class="pts">${u.points} pts</div><button class="add" data-add="${u.i}" aria-label="Añadir ${u.name}">+</button></div>`).join('')||'<div class="empty">No hay unidades con ese nombre.</div>';
+}
+$('catalog').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const i=b.dataset.add;army[i]=(army[i]||0)+1;save();});
+$('army').addEventListener('click',e=>{const inc=e.target.closest('[data-inc]'),dec=e.target.closest('[data-dec]');if(inc){const i=inc.dataset.inc;army[i]=(army[i]||0)+1;}if(dec){const i=dec.dataset.dec;army[i]=(army[i]||0)-1;if(army[i]<=0)delete army[i];}save();});
+$('search').addEventListener('input',renderCatalog);
+$('clear').addEventListener('click',()=>{if(confirm('¿Vaciar la lista completa?')){army={};save();$('message').textContent='';}});
+$('copy').addEventListener('click',async()=>{const rows=Object.entries(army).filter(([i,q])=>q>0).map(([i,q])=>`${q}× ${catalog[+i].name} — ${(catalog[+i].points*q)} pts`);const txt=[...rows,`TOTAL: ${total()} / 2.000 pts`].join('\n');try{await navigator.clipboard.writeText(txt);$('message').textContent='Lista copiada.';}catch(e){$('message').textContent='No se pudo copiar. Comprueba los permisos del navegador.';}});
+render();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+</script>
+</body></html>
